@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
 import AppLoader from '@/components/layout/AppLoader.vue'
+import ScrollToTop from '@/components/layout/ScrollToTop.vue'
 import WhatsAppButton from '@/components/layout/WhatsAppButton.vue'
 import ChatbotWidget from '@/components/chatbot/ChatbotWidget.vue'
 
@@ -45,6 +46,7 @@ onBeforeUnmount(() => window.clearTimeout(loaderTimeout))
   </main>
   <AppFooter />
   <WhatsAppButton />
+  <ScrollToTop />
   <ChatbotWidget />
   <Transition name="app-loading">
     <AppLoader v-if="isLoading" />
