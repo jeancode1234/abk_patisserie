@@ -11,4 +11,5 @@ export const gallery = [
   { id: 3, category: 'nems', alt: 'Nems', src: image3 },
   { id: 4, category: 'croquettes', alt: 'Croquettes', src: image4 },
   { id: 5, category: 'Caramel', alt: 'Caramel', src: image5 },
+  { id: 6, category: 'autres', alt: 'Autres gourmandises', src: image6 },
 ]

@@ -1,25 +1,50 @@
 <script setup>
+import { ArrowRight } from 'lucide-vue-next'
 import { RouterLink } from 'vue-router'
-import SectionTitle from '@/components/ui/SectionTitle.vue'
 import RevealOnScroll from '@/components/ui/RevealOnScroll.vue'
-import PhotoBox from '@/components/ui/PhotoBox.vue'
 import { gallery } from '@/data/gallery'
-
-// Grille asymétrique : certaines tuiles s'étendent sur deux colonnes ou lignes.
-const spans = ['md:row-span-2', '', 'md:col-span-2', '', '']
 </script>
 
 <template>
-  <section class="section">
+  <section class="bg-[#fffaf4] px-5 py-14 sm:px-10 sm:py-16 lg:px-16">
     <div class="mx-auto max-w-6xl">
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <SectionTitle eyebrow="Galerie gourmande" title="Un aperçu de nos réalisations" />
-        <RouterLink to="/galerie" class="btn btn-ghost">Voir toute la galerie</RouterLink>
+      <div class="flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <p class="eyebrow">Un aperçu de notre univers</p>
+          <h2 class="font-serif text-3xl text-chocolat sm:text-4xl">Galerie Gourmande &amp; Ambiance Atelier</h2>
+        </div>
+        <RouterLink to="/galerie" class="link-underline inline-flex items-center gap-1.5 text-xs font-semibold text-caramel">
+          Voir la galerie complète
+          <ArrowRight aria-hidden="true" class="h-3.5 w-3.5" />
+        </RouterLink>
       </div>
 
-      <div class="mt-12 grid auto-rows-[200px] grid-cols-2 gap-4 md:grid-cols-3">
-        <RevealOnScroll v-for="(g, i) in gallery" :key="g.id" :delay="i * 80" :class="spans[i] || ''" class="h-full">
-          <PhotoBox :src="g.src" :alt="g.alt" :label="g.alt" ratio="h-full" class="h-full" />
+      <div class="mt-7 grid grid-cols-2 gap-3 sm:gap-4 md:auto-rows-[145px] md:grid-cols-6">
+        <RevealOnScroll
+          v-for="(item, index) in gallery.slice(0, 6)"
+          :key="item.id"
+          :delay="(index % 3) * 70"
+          class="h-full"
+          :class="index === 0 ? 'col-span-2 aspect-[16/9] md:col-span-4 md:row-span-2 md:aspect-auto' : 'aspect-[4/3] md:col-span-2 md:aspect-auto'"
+        >
+          <RouterLink
+            to="/galerie"
+            class="group relative block h-full overflow-hidden rounded-2xl bg-beige shadow-[0_8px_24px_-16px_rgba(47,29,24,0.42)]"
+            :aria-label="`Découvrir la galerie : ${item.alt}`"
+          >
+            <img
+              :src="item.src"
+              :alt="item.alt"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            >
+            <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#21120e]/60 via-transparent to-transparent" />
+            <span class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 text-white sm:bottom-4 sm:left-4">
+              <span class="font-serif text-sm leading-tight sm:text-base">{{ item.alt }}</span>
+              <ArrowRight aria-hidden="true" class="h-4 w-4 shrink-0 text-[#f1c99e] transition group-hover:translate-x-1" />
+            </span>
+          </RouterLink>
         </RevealOnScroll>
       </div>
     </div>

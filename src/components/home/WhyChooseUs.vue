@@ -1,28 +1,35 @@
 <script setup>
-import { Sparkles, Gem, Layers, Smile } from 'lucide-vue-next'
-import SectionTitle from '@/components/ui/SectionTitle.vue'
+import { Gem, Heart, Layers, Sparkles } from 'lucide-vue-next'
 import RevealOnScroll from '@/components/ui/RevealOnScroll.vue'
 
 const reasons = [
-  { icon: Sparkles, title: 'Des créations gourmandes', text: 'Des saveurs pensées pour procurer du plaisir à chaque dégustation.' },
-  { icon: Gem, title: 'Une attention aux détails', text: 'Une finition soignée pour chaque commande, petite ou grande.' },
-  { icon: Layers, title: 'Une diversité de spécialités', text: 'Gâteaux, crêpes, nems, croquettes, taramel et bien plus encore.' },
-  { icon: Smile, title: 'Une expérience chaleureuse', text: 'Un accueil attentif, par WhatsApp ou par téléphone.' },
+  { icon: Sparkles, title: 'Créations gourmandes', text: 'Des saveurs sucrées et salées pour tous vos moments.' },
+  { icon: Gem, title: 'Soin du détail', text: 'Une préparation attentive jusque dans les finitions.' },
+  { icon: Layers, title: 'Diversité', text: 'Des spécialités à découvrir et à partager.' },
+  { icon: Heart, title: 'Accueil chaleureux', text: 'Une équipe à votre écoute pour vos commandes.' },
 ]
 </script>
 
 <template>
-  <section class="section bg-white">
+  <section class="bg-[#f5eee6] px-5 py-14 sm:px-10 sm:py-16 lg:px-16">
     <div class="mx-auto max-w-6xl">
-      <SectionTitle eyebrow="Pourquoi nous choisir" title="Pourquoi choisir Amuses Bouches de Kloé ?" align="center" />
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Une attention à chaque étape</p>
+        <h2 class="font-serif text-3xl text-chocolat sm:text-4xl">Pourquoi Choisir Amuses Bouches de Kloé ?</h2>
+        <p class="mt-2 text-sm leading-6 text-chocolat/65">
+          Notre atelier met son savoir-faire et son attention au service de vos envies gourmandes.
+        </p>
+      </div>
 
-      <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        <RevealOnScroll v-for="(r, i) in reasons" :key="r.title" :delay="i * 100" class="text-center">
-          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-beige text-caramel">
-            <component :is="r.icon" :size="28" />
-          </div>
-          <h3 class="mt-5 text-xl text-chocolat">{{ r.title }}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-chocolat/75">{{ r.text }}</p>
+      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <RevealOnScroll v-for="(reason, index) in reasons" :key="reason.title" :delay="index * 60">
+          <article class="h-full rounded-2xl border border-white bg-white p-4 shadow-[0_8px_24px_-20px_rgba(47,29,24,0.38)] transition hover:-translate-y-0.5 hover:shadow-md sm:p-5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f7ede3] text-caramel">
+              <component :is="reason.icon" aria-hidden="true" class="h-4 w-4" />
+            </span>
+            <h3 class="mt-3 font-serif text-base text-chocolat">{{ reason.title }}</h3>
+            <p class="mt-1.5 text-xs leading-5 text-chocolat/65">{{ reason.text }}</p>
+          </article>
         </RevealOnScroll>
       </div>
     </div>

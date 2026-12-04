@@ -6,7 +6,7 @@ import { whatsappUrl } from '@/composables/useWhatsApp'
 
 const links = [
   { to: '/', label: 'Accueil' },
-  { to: '/produits', label: 'Nos produits' },
+  { to: '/creations', label: 'Nos créations' },
   { to: '/a-propos', label: 'À propos' },
   { to: '/galerie', label: 'Galerie' },
   { to: '/contact', label: 'Contact' },

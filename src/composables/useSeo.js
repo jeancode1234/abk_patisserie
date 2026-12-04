@@ -1,4 +1,4 @@
-import { watchEffect } from 'vue'
+import { unref, watchEffect } from 'vue'
 
 const SITE = 'Amuses Bouches de Kloé'
 const DEFAULT_DESCRIPTION =
@@ -17,11 +17,13 @@ function setMeta(attr, key, content) {
 // Met à jour le titre, la description, Open Graph et l'URL canonique de la page.
 export function useSeo({ title = '', description = DEFAULT_DESCRIPTION } = {}) {
   watchEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE}` : SITE
+    const pageTitle = unref(title)
+    const pageDescription = unref(description)
+    const fullTitle = pageTitle ? `${pageTitle} | ${SITE}` : SITE
     document.title = fullTitle
-    setMeta('name', 'description', description)
+    setMeta('name', 'description', pageDescription)
     setMeta('property', 'og:title', fullTitle)
-    setMeta('property', 'og:description', description)
+    setMeta('property', 'og:description', pageDescription)
     setMeta('property', 'og:url', window.location.href)
 
     let canonical = document.head.querySelector('link[rel="canonical"]')

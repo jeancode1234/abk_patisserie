@@ -42,7 +42,7 @@ const whatsappAction = (label = 'Continuer sur WhatsApp', text) => ({
   href: whatsappUrl(text),
 })
 
-const suggestionsDefault = ['Découvrir nos produits', 'Comment passer commande ?', 'Où nous trouver ?', 'Parler à notre équipe']
+const suggestionsDefault = ['Découvrir nos créations', 'Comment passer commande ?', 'Où nous trouver ?', 'Parler à notre équipe']
 
 export function replyTo(message) {
   const tokens = tokenize(message)
@@ -56,7 +56,7 @@ export function replyTo(message) {
       return product
         ? {
             text: [`Le tarif de ${product.name} est ${product.price}.`],
-            actions: [{ label: 'Voir la fiche produit', to: `/produits/${product.id}` }],
+            actions: [{ label: 'Voir la création', to: `/creations/${product.id}` }],
             suggestions: suggestionsDefault,
           }
         : {
@@ -70,10 +70,10 @@ export function replyTo(message) {
     return {
       text: [categoryShort(slug), 'Vous pouvez parcourir la sélection ou demander directement sur WhatsApp.'],
       actions: [
-        { label: `Voir ${categoryName(slug)}`, to: `/produits?categorie=${slug}` },
+        { label: `Voir ${categoryName(slug)}`, to: `/creations?categorie=${slug}` },
         whatsappAction('Demander sur WhatsApp', categoryName(slug)),
       ],
-      suggestions: ['Demander les tarifs', 'Comment passer commande ?', 'Découvrir nos produits'],
+      suggestions: ['Demander les tarifs', 'Comment passer commande ?', 'Découvrir nos créations'],
     }
   }
 
@@ -92,26 +92,26 @@ export function replyTo(message) {
           'Nous proposons des gâteaux et pâtisseries, des crêpes, des nems, des croquettes, du taramel et d’autres gourmandises.',
           'Quelle catégorie vous intéresse ?',
         ],
-        actions: [{ label: 'Voir nos produits', to: '/produits' }],
+        actions: [{ label: 'Voir nos créations', to: '/creations' }],
         suggestions: categories.map((c) => c.name),
       }
     case 'prices':
       return {
         text: [
-          'Les tarifs dépendent des produits et des quantités. Chaque fiche produit indique le prix lorsqu’il est communiqué.',
+          'Les tarifs dépendent des créations et des quantités. Chaque fiche indique le prix lorsqu’il est communiqué.',
           'Pour le tarif exact d’une demande, notre équipe vous répond sur WhatsApp.',
         ],
-        actions: [{ label: 'Voir nos produits', to: '/produits' }, whatsappAction('Demander les tarifs', 'Je souhaite connaître vos tarifs.')],
+        actions: [{ label: 'Voir nos créations', to: '/creations' }, whatsappAction('Demander les tarifs', 'Je souhaite connaître vos tarifs.')],
         suggestions: suggestionsDefault,
       }
     case 'order':
       return {
         text: [
-          'Pour commander, choisissez vos produits sur la page Nos produits, puis cliquez sur « Commander sur WhatsApp » : le message sera prérempli avec le nom du produit.',
+          'Pour commander, choisissez une création sur la page Nos créations, puis cliquez sur « Commander sur WhatsApp » : le message sera prérempli avec son nom.',
           'Notre équipe vous répond ensuite pour finaliser votre commande.',
         ],
-        actions: [{ label: 'Voir nos produits', to: '/produits' }, whatsappAction('Commander sur WhatsApp', 'Je souhaite passer une commande.')],
-        suggestions: ['Découvrir nos produits', 'Demander les tarifs', 'Parler à notre équipe'],
+        actions: [{ label: 'Voir nos créations', to: '/creations' }, whatsappAction('Commander sur WhatsApp', 'Je souhaite passer une commande.')],
+        suggestions: ['Découvrir nos créations', 'Demander les tarifs', 'Parler à notre équipe'],
       }
     case 'hours':
       return {
@@ -146,10 +146,10 @@ export function replyTo(message) {
     default:
       return {
         text: [
-          'Je ne suis pas certain de bien comprendre. Je peux vous présenter nos produits, répondre à vos questions sur la commande ou vous mettre en relation avec notre équipe.',
+          'Je ne suis pas certain de bien comprendre. Je peux vous présenter nos créations, répondre à vos questions sur la commande ou vous mettre en relation avec notre équipe.',
         ],
         actions: [whatsappAction('Parler à notre équipe', 'Bonjour, j’ai une question.')],
-        suggestions: ['Découvrir nos produits', 'Comment passer commande ?', 'Parler à notre équipe'],
+        suggestions: ['Découvrir nos créations', 'Comment passer commande ?', 'Parler à notre équipe'],
       }
   }
 }
