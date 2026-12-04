@@ -31,7 +31,7 @@ watch(() => route.fullPath, () => (open.value = false))
           </RouterLink>
         </li>
         <li>
-          <a :href="whatsappUrl()" target="_blank" rel="noopener" class="btn btn-wa px-5 py-2 text-sm">Commander</a>
+          <a :href="whatsappUrl()" target="_blank" rel="noopener" class="btn hover:btn-ghost px-5 py-2 text-sm">Commander</a>
         </li>
       </ul>
 

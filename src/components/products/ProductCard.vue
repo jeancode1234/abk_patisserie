@@ -25,7 +25,7 @@ defineProps({
         :href="whatsappUrl(product.name)"
         target="_blank"
         rel="noopener"
-        class="btn btn-wa mt-3 w-full text-sm"
+        class="btn hover:btn-ghost mt-3 w-full text-sm"
       >Commander sur WhatsApp</a>
     </div>
   </article>

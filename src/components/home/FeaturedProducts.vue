@@ -25,7 +25,7 @@ const featured = products.filter((p) => p.featured)
                 :href="whatsappUrl(p.name)"
                 target="_blank"
                 rel="noopener"
-                class="btn btn-wa mt-3 w-full text-sm"
+                class="btn hover:btn-ghost mt-3 w-full text-sm"
               >Demander ce produit</a>
             </div>
           </article>

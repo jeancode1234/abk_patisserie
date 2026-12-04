@@ -13,4 +13,5 @@ defineProps({
     <h2 class="text-3xl text-chocolat sm:text-4xl md:text-5xl">{{ title }}</h2>
     <p v-if="text" class="mt-4 text-base leading-relaxed text-chocolat/80 md:text-lg">{{ text }}</p>
   </div>
+  <p></p>
 </template>

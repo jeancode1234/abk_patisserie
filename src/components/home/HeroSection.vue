@@ -19,7 +19,6 @@ import HeroImg from '../../assets/images/hero_img.png'
         </p>
         <div class="mt-10 flex  flex-wrap gap-4">
           <RouterLink to="/produits" class="btn hover:bg-chocolat">Découvrir nos créations</RouterLink>
-          <a :href="whatsappUrl()" target="_blank" rel="noopener" class="btn btn-wa">Commander sur WhatsApp</a>
         </div>
       </RevealOnScroll>
 

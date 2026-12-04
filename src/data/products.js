@@ -11,6 +11,7 @@ export const products = [
   { id: 'crepes', categorySlug: 'crepes', name: 'Crêpes', description: 'Des crêpes moelleuses et gourmandes, à toute heure.', price: null, image: image2, featured: true },
   { id: 'nems', categorySlug: 'nems', name: 'Nems', description: 'Des nems croustillants pour l’apéritif ou un moment entre amis.', price: null, image: image3, featured: true },
   { id: 'croquettes', categorySlug: 'croquettes', name: 'Croquettes', description: 'Des croquettes dorées et savoureuses, à partager.', price: null, image: image4, featured: false },
-  { id: 'taramel', categorySlug: 'taramel', name: 'Taramel', description: 'Une douceur caramélisée pour les gourmands authentiques.', price: null, image: image5, featured: false },
+  { id: 'Caramel', categorySlug: 'Caramel', name: 'Caramel', description: 'Une douceur caramélisée pour les gourmands authentiques.', price: null, image: image5, featured: false },
+  { id: 'Pastel', categorySlug: 'Pastel', name: 'Pastel(Pilipili)', description: 'Savoureur et appetissant.', price: null, image: image5, featured: true },
   { id: 'autres', categorySlug: 'autres', name: 'Autres gourmandises', description: 'Demandez-nous conseil pour votre prochaine commande.', price: null, image: image6, featured: false },
 ]
