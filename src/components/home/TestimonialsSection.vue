@@ -126,6 +126,7 @@ onUnmounted(() => {
                     v-if="testimonial.picture"
                     :src="testimonial.picture"
                     alt=""
+                    v-progressive-image
                     class="h-8 w-8 rounded-full object-cover"
                   >
                   <span

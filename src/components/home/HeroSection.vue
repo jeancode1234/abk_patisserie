@@ -2,6 +2,7 @@
 import { ArrowRight, MapPin, MessageCircle, Sparkles } from 'lucide-vue-next'
 import { RouterLink } from 'vue-router'
 import RevealOnScroll from '@/components/ui/RevealOnScroll.vue'
+import ScrollCount from '@/components/ui/ScrollCount.vue'
 import { whatsappUrl } from '@/composables/useWhatsApp'
 import { contact } from '@/data/contact'
 import { products } from '@/data/products'
@@ -50,7 +51,7 @@ const creationCount = products.length
 
         <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-caramel/15 pt-5">
           <div>
-            <p class="font-serif text-xl text-chocolat">{{ creationCount }}<span class="text-caramel">+</span></p>
+            <p class="font-serif text-xl text-chocolat"><ScrollCount :value="creationCount" /></p>
             <p class="text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-chocolat/55">Créations gourmandes</p>
           </div>
           <span aria-hidden="true" class="h-8 w-px bg-caramel/20" />
@@ -75,6 +76,7 @@ const creationCount = products.length
           <img
             :src="HeroImg"
             alt="Gâteau gourmand aux fruits et au chocolat"
+            v-progressive-image
             class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
           >
           <div class="absolute inset-0 bg-gradient-to-t from-[#21120e]/35 via-transparent to-[#21120e]/5" />

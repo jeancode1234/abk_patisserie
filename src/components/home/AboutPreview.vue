@@ -14,6 +14,7 @@ import artisanalTreats from '../../assets/images/tr.png'
           <img
             :src="artisanalTreats"
             alt="Bouchées sucrées préparées par Amuses Bouches de Kloé"
+            v-progressive-image
             loading="lazy"
             class="h-full w-full object-cover"
           >

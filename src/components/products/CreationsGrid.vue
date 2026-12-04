@@ -24,6 +24,7 @@ defineProps({
         <img
           :src="product.image"
           :alt="product.name"
+          v-progressive-image
           loading="lazy"
           decoding="async"
           class="h-full w-full object-cover transition duration-700 group-hover:scale-105"

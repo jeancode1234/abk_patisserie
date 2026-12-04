@@ -5,6 +5,7 @@ defineProps({
   alt: { type: String, default: '' },
   label: { type: String, default: 'Photo à fournir' },
   ratio: { type: String, default: 'aspect-[4/3]' },
+  loading: { type: String, default: 'lazy' },
 })
 </script>
 
@@ -14,7 +15,8 @@ defineProps({
       v-if="src"
       :src="src"
       :alt="alt"
-      loading="lazy"
+      v-progressive-image
+      :loading="loading"
       decoding="async"
       class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
     />

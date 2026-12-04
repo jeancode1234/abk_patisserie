@@ -13,11 +13,46 @@ const closeBtn = ref(null)
 let lastFocus = null
 
 const isOpen = computed(() => props.index !== null && props.items.length > 0)
-const current = computed(() => props.items[props.index])
+const currentIndex = computed(() => props.index === null ? 0 : Math.min(props.index, props.items.length - 1))
+const current = computed(() => props.items[currentIndex.value])
+let touchStartX = null
 
 const close = () => emit('update:index', null)
-const next = () => emit('update:index', (props.index + 1) % props.items.length)
-const prev = () => emit('update:index', (props.index - 1 + props.items.length) % props.items.length)
+const next = () => emit('update:index', (currentIndex.value + 1) % props.items.length)
+const prev = () => emit('update:index', (currentIndex.value - 1 + props.items.length) % props.items.length)
+
+const startTouch = (event) => {
+  touchStartX = event.changedTouches[0]?.clientX ?? null
+}
+
+const finishTouch = (event) => {
+  const endX = event.changedTouches[0]?.clientX
+  if (touchStartX === null || endX === undefined) {
+    touchStartX = null
+    return
+  }
+  const distance = endX - touchStartX
+  touchStartX = null
+
+  if (Math.abs(distance) < 48 || props.items.length < 2) return
+  if (distance < 0) next()
+  else prev()
+}
+
+watch(() => [isOpen.value, currentIndex.value], () => {
+  if (!isOpen.value || props.items.length < 2) return
+
+  for (const index of [
+    (currentIndex.value + 1) % props.items.length,
+    (currentIndex.value - 1 + props.items.length) % props.items.length,
+  ]) {
+    const src = props.items[index]?.src
+    if (src) {
+      const image = new Image()
+      image.src = src
+    }
+  }
+})
 
 const onKey = (e) => {
   if (!isOpen.value) return
@@ -81,10 +116,19 @@ onBeforeUnmount(() => {
         <ChevronLeft :size="30" />
       </button>
 
-      <div class="w-full max-w-4xl">
-        <PhotoBox :src="current.src" :alt="current.alt" :label="current.alt" ratio="aspect-[4/3]" />
+      <div class="w-full max-w-4xl" @touchstart.passive="startTouch" @touchend.passive="finishTouch">
+        <Transition name="lightbox-photo" mode="out-in">
+          <PhotoBox
+            :key="current.src"
+            :src="current.src"
+            :alt="current.alt"
+            :label="current.alt"
+            loading="eager"
+            ratio="aspect-[4/3]"
+          />
+        </Transition>
         <p class="mt-4 text-center text-sm text-creme/80">
-          {{ current.alt }}<span v-if="items.length > 1"> · {{ index + 1 }} / {{ items.length }}</span>
+          {{ current.alt }}<span v-if="items.length > 1"> · {{ currentIndex + 1 }} / {{ items.length }}</span>
         </p>
       </div>
 
@@ -100,3 +144,20 @@ onBeforeUnmount(() => {
     </div>
   </Transition>
 </template>
+
+<style scoped>
+.lightbox-photo-enter-active,
+.lightbox-photo-leave-active {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.lightbox-photo-enter-from {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.lightbox-photo-leave-to {
+  opacity: 0;
+  transform: scale(1.015);
+}
+</style>

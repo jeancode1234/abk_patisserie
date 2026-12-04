@@ -27,6 +27,7 @@ const year = new Date().getFullYear()
         <ul class="space-y-2 text-xs text-[#e8d6c5]/75">
           <li><RouterLink to="/" class="transition hover:text-white">Accueil</RouterLink></li>
           <li><RouterLink to="/creations" class="transition hover:text-white">Nos créations</RouterLink></li>
+          <li><RouterLink to="/services" class="transition hover:text-white">Services</RouterLink></li>
           <li><RouterLink to="/a-propos" class="transition hover:text-white">Notre savoir-faire &amp; à propos</RouterLink></li>
           <li><RouterLink to="/galerie" class="transition hover:text-white">Galerie gourmande</RouterLink></li>
           <li><RouterLink to="/contact" class="transition hover:text-white">Contact &amp; accès</RouterLink></li>

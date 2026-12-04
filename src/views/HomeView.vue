@@ -14,13 +14,15 @@ useSeo({ title: '' })
 </script>
 
 <template>
-  <HeroSection />
-  <ReassuranceBar />
-  <CategoriesSection />
-  <AboutPreview />
-  <FeaturedProducts />
-  <WhyChooseUs />
-  <GalleryPreview />
-  <TestimonialsSection />
-  <FinalCTA />
+  <div>
+    <HeroSection />
+    <ReassuranceBar />
+    <CategoriesSection />
+    <AboutPreview />
+    <FeaturedProducts />
+    <WhyChooseUs />
+    <GalleryPreview />
+    <TestimonialsSection />
+    <FinalCTA />
+  </div>
 </template>

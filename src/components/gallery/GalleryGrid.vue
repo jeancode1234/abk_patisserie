@@ -52,6 +52,7 @@ function categoryFor(slug) {
       <img
         :src="item.src"
         :alt="item.alt"
+        v-progressive-image
         loading="lazy"
         decoding="async"
         class="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"

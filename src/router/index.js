@@ -6,6 +6,7 @@ const routes = [
   { path: '/creations/:id', name: 'creation', component: () => import('@/views/CreationDetailView.vue') },
   { path: '/produits', redirect: { name: 'creations' } },
   { path: '/produits/:id', redirect: (to) => ({ name: 'creation', params: { id: to.params.id } }) },
+  { path: '/services', name: 'services', component: () => import('@/views/ServicesView.vue') },
   { path: '/a-propos', name: 'a-propos', component: () => import('@/views/AboutView.vue') },
   { path: '/galerie', name: 'galerie', component: () => import('@/views/GalleryView.vue') },
   { path: '/contact', name: 'contact', component: () => import('@/views/ContactView.vue') },

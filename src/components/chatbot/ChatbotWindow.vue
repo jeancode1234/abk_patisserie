@@ -43,10 +43,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     <div
       v-if="chat.isOpen.value"
       ref="windowEl"
+      id="chatbot-window"
       role="dialog"
       aria-modal="false"
       aria-label="Conversation avec Kloé Assistant"
-      class="fixed inset-x-3 bottom-[calc(88px+env(safe-area-inset-bottom,0px))] z-50 flex h-[min(560px,70dvh)] flex-col overflow-hidden rounded-3xl border border-beige bg-creme shadow-2xl sm:inset-x-auto sm:right-5 sm:w-[380px]"
+      class="fixed inset-x-3 bottom-[calc(88px+env(safe-area-inset-bottom,0px))] z-50 flex h-[min(590px,calc(100dvh-190px))] min-h-[300px] flex-col overflow-hidden rounded-[1.6rem] border border-[#eadfd3] bg-[#fffaf4] shadow-[0_28px_80px_-28px_rgba(47,29,24,0.55)] ring-1 ring-white/80 sm:inset-x-auto sm:right-5 sm:w-[390px]"
     >
       <ChatHeader @close="emit('close')" @reset="chat.reset()" />
       <ChatMessages :messages="chat.messages" :is-typing="chat.isTyping.value" />

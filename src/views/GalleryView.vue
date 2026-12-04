@@ -5,6 +5,7 @@ import { useSeo } from '@/composables/useSeo'
 import GalleryGrid from '@/components/gallery/GalleryGrid.vue'
 import ImageLightbox from '@/components/gallery/ImageLightbox.vue'
 import RevealOnScroll from '@/components/ui/RevealOnScroll.vue'
+import ScrollCount from '@/components/ui/ScrollCount.vue'
 import { whatsappUrl } from '@/composables/useWhatsApp'
 import { contact } from '@/data/contact'
 import { categories as allCategories } from '@/data/categories'
@@ -50,13 +51,13 @@ const categoryCount = new Set(gallery.map((item) => item.category)).size
 
         <div class="mx-auto mt-9 grid max-w-2xl grid-cols-3 divide-x divide-caramel/20">
           <div class="px-2 py-1 sm:px-5">
-            <p class="font-serif text-2xl text-caramel sm:text-3xl">{{ String(gallery.length).padStart(2, '0') }}</p>
+            <p class="font-serif text-2xl text-caramel sm:text-3xl"><ScrollCount :value="gallery.length" :pad-length="2" /></p>
             <p class="mt-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.12em] text-chocolat/60 sm:text-xs">
               Photos en galerie
             </p>
           </div>
           <div class="px-2 py-1 sm:px-5">
-            <p class="font-serif text-2xl text-caramel sm:text-3xl">{{ String(categoryCount).padStart(2, '0') }}</p>
+            <p class="font-serif text-2xl text-caramel sm:text-3xl"><ScrollCount :value="categoryCount" :pad-length="2" /></p>
             <p class="mt-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.12em] text-chocolat/60 sm:text-xs">
               Familles gourmandes
             </p>

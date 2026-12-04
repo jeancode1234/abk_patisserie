@@ -51,6 +51,7 @@ useSeo({
               <img
                 :src="creation.image"
                 :alt="creation.name"
+                v-progressive-image
                 class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
               >
               <span class="absolute left-4 top-4 rounded-full bg-[#fff9f3]/95 px-3 py-1.5 text-[0.62rem] font-semibold text-chocolat shadow-sm">

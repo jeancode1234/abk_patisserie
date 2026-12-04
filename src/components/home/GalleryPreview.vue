@@ -35,6 +35,7 @@ import { gallery } from '@/data/gallery'
             <img
               :src="item.src"
               :alt="item.alt"
+              v-progressive-image
               loading="lazy"
               decoding="async"
               class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
